@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TriViewBench · Cross-view object binding</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"></head>
+<body><header></header><main>
+<div class="hero"><div class="label">AAAI 2027</div><h1>TriViewBench</h1>
+<h2>Diagnosing Cross-View Object Binding Failures<br> in Multi-View Structural Reasoning</h2>
+<div class="authors"><a href="mailto:chenyy@lamda.nju.edu.cn">Yu-Yang Chen</a><sup>1,2</sup>　<a href="mailto:guolz@lamda.nju.edu.cn">Lan-Zhe Guo</a><sup>1,2*</sup></div>
+<div class="aff"><sup>1</sup> National Key Laboratory for Novel Software Technology, Nanjing University<br><sup>2</sup> School of Intelligence Science and Technology, Nanjing University</div>
+<div class="links"><a href="https://arxiv.org/abs/2606.26029">arXiv ↗</a><a data-path="">Code ↗</a><a data-dataset>Dataset ↗</a><a href="leaderboard.html">Leaderboard →</a><a href="#citation">BibTeX ↓</a></div></div>
+<div id="demo" class="demo"><div class="bar"><div><span class="label">Try the benchmark</span><span id="meta"></span></div><div class="pager"><button id="prev" aria-label="Previous example">←</button><span id="page"></span><button id="next" aria-label="Next example">→</button></div></div>
+<div id="photos"></div><div id="quiz" aria-live="polite"></div>
+<div id="explore" hidden><div id="objects"></div><div id="status"></div>
+<div id="space" hidden><div id="stage"></div><aside><div class="label">3D reconstruction</div><h3 id="selected"></h3><div id="bars"></div>
+<p>Drag to orbit, scroll to zoom, or select an object. Orientations and shading are approximate.</p>
+<div id="cams"></div><button id="ghost">Fade other objects</button> <button id="expand">Separate layers</button></aside></div></div>
+</div>
+<article>
+<section><small>01 / Research question</small><h2>Can a model recognize the same object twice and count it once?</h2>
+<p>Three images can show a single object from three angles. To recover the scene, a model has to decide which appearances belong together and which belong to different objects. We call this ability <strong>cross-view object binding</strong>.</p>
+<details><summary>Abstract</summary><p id="abstract">Multi-view structural reasoning requires more than recognizing objects in several images: a model must construct a unified object-centric scene inventory in which each physical object is represented once, bound across viewpoints, and used to recover hidden structure. We define this ability as cross-view object binding. To diagnose it, we introduce TriViewBench, a controlled synthetic benchmark with front, side, and top views, explicitly parameterized by object count and occlusion. TriViewBench contains 1,923 scenes and 14,174 QA pairs organized into Local Decision, Object Counting, and Global Recovery tasks. Across 20 Multimodal Large Language Models (MLLMs), we find a qualitative signed-error transition: single-view visible-object counting is dominated by undercounting, while all-view physical-object counting shifts toward overcounting, suggesting that additional views can introduce identity duplication rather than simply resolving visibility. From Level 1 to Level 4, Local Decision drops by 12.09%, Object Counting by 57.19%, and Global Recovery by 78.50%. Chain-of-Thought (CoT) prompting yields only a small overall gain (∆ = +0.91%), whereas a top-anchored reconstruction probe improves tower-height recovery by 5.09–19.40 points. These results suggest that robust multi-view MLLMs may benefit from stronger object-set anchoring and cross-view correspondence mechanisms.</p></details></section>
+<section><small>02 / Benchmark design</small><h2>Two controls, four levels</h2><p>We vary object count and occlusion independently across <strong>1,923 scenes</strong>. Each scene has a front, side and top view, giving 5,769 images and 14,174 question–answer pairs.</p>
+<div class="levels"></div>
+<dl><dt>Local Decision</dt><dd>Is the red sphere above or below the brown cylinder?</dd><dt>Object Counting</dt><dd>How many distinct objects are there across all three views?</dd><dt>Global Recovery</dt><dd>How many objects are stacked in each tower?</dd></dl>
+<a class="more" href="docs.html">Run the benchmark →</a></section>
+<section id="findings"><small>03 / Findings</small>
+<h2>One view, too few objects. Three views, too many.</h2>
+<p>In Object Counting, models get nearly the same share of answers right with the front view alone (47.07%) and with all three views (47.32%). What changes is the direction of their mistakes. With the front view, most errors are undercounts. With all three views, they are nearly twice as likely to overcount as to undercount.</p>
+<figure class="errors"><figcaption>Full benchmark · 1,923 scenes</figcaption>
+<table><thead><tr><th>Input</th><th>Undercount</th><th>Exact</th><th>Overcount</th></tr></thead>
+<tbody><tr><th scope="row">Front only</th><td style="--rate:43.37%">43.37%</td><td style="--rate:47.07%">47.07%</td><td style="--rate:9.56%">9.56%</td></tr>
+<tr><th scope="row">Side only</th><td style="--rate:46.17%">46.17%</td><td style="--rate:46.02%">46.02%</td><td style="--rate:7.81%">7.81%</td></tr>
+<tr><th scope="row">Top only</th><td style="--rate:58.45%">58.45%</td><td style="--rate:36.90%">36.90%</td><td style="--rate:4.65%">4.65%</td></tr>
+<tr><th scope="row">All views</th><td style="--rate:17.60%">17.60%</td><td style="--rate:47.32%">47.32%</td><td style="--rate:35.08%">35.08%</td></tr>
+</tbody></table><p class="note">Figure 6 · Front and side questions count visible objects. The top view counts towers. All three views together ask for the total number of distinct physical objects.</p></figure>
+<h3>Does the reversal hold when the correct count stays the same?</h3>
+<p>Yes. In 984 low-occlusion scenes, every object is visible from both the front and the side. All three questions therefore ask models to count the same set of objects. Even here, the overcount rate rises from <strong>13.09% with the front view to 36.88% with all three views</strong>.</p>
+<figure class="errors"><figcaption>Matched comparison · 984 scenes in Levels 1 and 3</figcaption>
+<table><thead><tr><th>Input</th><th>Undercount</th><th>Exact</th><th>Overcount</th></tr></thead>
+<tbody><tr><th scope="row">Front only</th><td style="--rate:33.28%">33.28%</td><td style="--rate:53.63%">53.63%</td><td style="--rate:13.09%">13.09%</td></tr>
+<tr><th scope="row">Side only</th><td style="--rate:35.35%">35.35%</td><td style="--rate:53.01%">53.01%</td><td style="--rate:11.64%">11.64%</td></tr>
+<tr><th scope="row">All views</th><td style="--rate:13.50%">13.50%</td><td style="--rate:49.62%">49.62%</td><td style="--rate:36.88%">36.88%</td></tr>
+</tbody></table><p class="note">RQ2 · We paired direct responses from 20 models, keeping only model–scene pairs with valid integer answers to all three questions. Exact rates here are calculated from the two reported error rates and may differ slightly due to rounding.</p></figure>
+<p>Occlusion alone cannot explain this shift. The pattern suggests that models sometimes treat two views of the same object as two distinct objects.</p>
+<h3>Recovering a whole scene is harder than judging one relation</h3>
+<p>A model can tell that a sphere sits above a cube while missing another stack entirely. As scenes become more crowded and objects obscure one another, that gap widens.</p>
+<figure class="difficulty"><figcaption>Mean accuracy across 20 models</figcaption>
+<table><thead><tr><th>Task</th><th>Level 1</th><th>Level 4</th><th>Relative drop</th></tr></thead>
+<tbody><tr><td>Local Decision</td><td>75.25%</td><td>66.16%</td><td>12.09%</td></tr>
+<tr><td>Object Counting</td><td>63.30%</td><td>27.10%</td><td>57.19%</td></tr>
+<tr><td>Global Recovery</td><td>52.75%</td><td>11.34%</td><td>78.50%</td></tr></tbody></table></figure>
+<h3>Locating towers from above helps models recover their heights</h3>
+<p>In a Global Recovery task, models must list the height of every tower. We first ask them to mark where each tower stands in the top view. They then use all three views to work out the height at each location.</p>
+<p>All four models tested improved on this task, gaining <strong>5.09 to 19.40 percentage points</strong>. For example, InternVL3.5-8B recovered the complete list correctly in 34.22% of cases, up from 14.82% with direct prompting.</p>
+<p>In a separate experiment across the full benchmark, chain-of-thought prompting improved overall accuracy by 0.91%. Its effects varied by task and model size.</p>
+</section>
+<section><small>04 / Results</small><h2>How well do models perform?</h2><div id="preview"></div><a class="more" href="leaderboard.html">Compare all 20 models →</a></section>
+<section id="citation"><div class="bar"><h2>Citation</h2><button data-copy>Copy</button></div><pre>@inproceedings{chen2027triviewbench,
+  title = {{TriViewBench}: Diagnosing Cross-View Object Binding
+           Failures in Multi-View Structural Reasoning},
+  author = {Chen, Yu-Yang and Guo, Lan-Zhe},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2027}
+}</pre>
+<p class="note">* Corresponding author · <a href="mailto:guolz@lamda.nju.edu.cn">guolz@lamda.nju.edu.cn</a></p></section></article></main>
+<dialog id="large" onclick="this.close()"><form method="dialog"><button aria-label="Close enlarged view">×</button></form><img id="detail" alt=""></dialog><footer></footer><script src="base.js"></script><script src="scores.js"></script><script src="board.js"></script><script src="scenes.js"></script><script src="demo.js"></script></body></html>

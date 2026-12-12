@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Documentation · TriViewBench</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"></head><body><header></header><main class="sub"><small>TriViewBench / AAAI 2027</small><h1>Documentation</h1><article><p>Evaluate an image-capable model on all four levels. The <a data-dataset>dataset</a> comes with the <a data-path="">repository</a>.</p>
+<section><div class="bar"><h2>Quick start</h2><button data-copy>Copy</button></div><pre>git clone https://github.com/LAMDA-NeSy/TriViewBench.git
+cd TriViewBench
+python -m pip install -r requirements-api.txt
+cd aitest</pre><p>Use Python 3.10 or later. Set <code>TRIVIEW_API_KEY</code> and <code>TRIVIEW_API_BASE_URL</code> in your environment for an OpenAI-compatible endpoint. Choose a vision model in <code>config/api.yaml</code> under <code>api_config.model_name</code>.</p>
+<p>Running the command below sends benchmark questions and images to the configured provider. A full run covers 14,174 questions and may incur API charges.</p><pre>python eval.py --config config/api.yaml</pre>
+<h3>Local inference</h3><p>Install PyTorch, torchvision and FlashAttention 2 for your CUDA environment. From the repository root install the local dependencies, then set <code>local_config.model_path</code> and <code>local_config.model_type</code> in <code>aitest/config/local.yaml</code>. Use <code>qwen_direct</code>, <code>internvl_direct</code> or <code>llava_ov_direct</code>. For chain-of-thought runs replace <code>_direct</code> with <code>_cot</code>.</p><pre>python -m pip install -r requirements-local.txt
+cd aitest
+python eval.py --config config/local.yaml</pre></section>
+<section><h2>Inputs and outputs</h2><p>Use the four files in <code>aitest/dataset/4level/qa/</code> as the scene index. Each record contains a level, scene ID, image filenames and a list of question–answer pairs. Resolve each image under <code>images/&lt;level_name&gt;/</code>. Match records using both level and scene ID.</p>
+<h3>Example QA pair · Level 1, scene 201</h3><pre>{
+  "type": "all_view_count",
+  "question": "How many objects are there in the scene in total, considering all views?",
+  "answer": "5"
+}</pre><p>Read the JSON output under <code>aitest/local_runs/</code>. The <code>summary</code> contains aggregate metrics. Each item in <code>details</code> includes the scene ID, question type, prediction, ground truth and correctness. Keep the three views together for all-view questions.</p>
+<h3>Top-anchored reconstruction</h3><p>Configure the checkpoint in <code>config/top-anchored.yaml</code> and run the probe from <code>aitest/</code>.</p><pre>python run_tower_anchor.py --config config/top-anchored.yaml</pre></section>
+<section><h2>Data generation</h2><p>Use the supplied metadata to regenerate annotations from the repository root in a POSIX shell. For new scenes see the <a data-path="/blob/main/kubric/TRIVIEW_DOCKER.md">Docker rendering guide</a>.</p><pre>mkdir -p kubric/project/output/lowhigh
+cp aitest/dataset/4level/images/full_benchmark_metadata_*.json kubric/project/output/lowhigh/
+cd kubric
+python project/qa.py</pre><p>Generated annotations and statistics appear in <code>kubric/project/qa/</code>.</p></section>
+<section><h2>FAQ</h2><details><summary>Do I need Blender to evaluate a model?</summary><p>No. The released dataset contains the rendered PNGs, metadata and QA files.</p></details><details><summary>How can I reuse the data?</summary><p>The <a data-path="/blob/main/LICENSE">code</a> uses Apache 2.0. The <a data-path="/blob/main/DATA_LICENSE.md">dataset</a> uses CC BY-SA 4.0. Credit the authors and KuBasic assets, identify changes and share adaptations under the same license.</p></details></section></article></main><footer></footer><script src="base.js"></script></body></html>

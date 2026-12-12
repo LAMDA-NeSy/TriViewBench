@@ -2,6 +2,10 @@
   TriViewBench: Diagnosing Cross-View Object Binding Failures in Multi-View Structural Reasoning
 </h1>
 
+<p align="center">
+  <a href="https://lamda-nesy.github.io/TriViewBench/"><strong>Project Page</strong></a> &nbsp;|&nbsp;
+  <a href="https://lamda-nesy.github.io/TriViewBench/leaderboard.html"><strong>Leaderboard</strong></a>
+</p>
 
 <p align="center">
   <a href="https://aaai.org/conference/aaai/aaai-27/"><img src="https://img.shields.io/badge/AAAI-2027-3457D5" alt="AAAI 2027"></a>
