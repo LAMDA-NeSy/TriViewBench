@@ -1,0 +1,25 @@
+{
+    "total_scenes": 442,
+    "total_questions": 3447,
+    "level_distribution": {
+        "LowCount_HighOcclusion": {
+            "scene_count": 442,
+            "question_count": 3447
+        }
+    },
+    "type_distribution": {
+        "all_view_count": 442,
+        "top_tower_count": 442,
+        "front_view_count": 442,
+        "side_view_count": 442,
+        "side_hidden_count": 76,
+        "spatial_relation_x": 189,
+        "tower_height_list": 442,
+        "spatial_relation_y": 188,
+        "front_hidden_count": 76,
+        "spatial_relation_z": 192,
+        "tower_height_max": 255,
+        "side_occluded_ref": 127,
+        "front_occluded_ref": 134
+    }
+}

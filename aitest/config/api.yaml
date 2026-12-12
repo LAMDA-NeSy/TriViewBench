@@ -1,0 +1,10 @@
+mode: api
+api_config:
+  model_name: gpt-4o
+  api_key: ${TRIVIEW_API_KEY}
+  base_url: ${TRIVIEW_API_BASE_URL}
+  local_img_dir: dataset/4level/images
+  prompt_mode: direct
+  max_tokens: 128
+qa_json: dataset/4level/qa/qa_dataset_1.json
+output_path: local_runs/eval_results_gpt4o-direct.json

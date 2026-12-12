@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+aitest/local_runs/
+aitest/weights/
+kubric/project/output/
+kubric/project/qa/

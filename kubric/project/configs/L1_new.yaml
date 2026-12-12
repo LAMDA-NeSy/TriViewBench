@@ -1,0 +1,60 @@
+seed: 42
+resolution: [512, 512]
+scene_num: 500
+output_dir: "project/output/lowhigh"
+
+objects: ["cube", "sphere", "cylinder"]
+object_color_options:
+  cube: ["blue", "green", "gray", "cyan"]
+  sphere: ["red", "yellow", "gray", "cyan"]
+  cylinder: ["purple", "brown", "gray", "cyan"]
+
+cameras:
+  - name: "front_camera"     # 正视相机
+    focal: 20
+  - name: "side_camera"      # 侧视相机
+    focal: 20
+  - name: "top_camera"       # 俯视相机
+    focal: 18 
+
+difficulty_levels:
+  1:
+    name: "LowCount_LowOcclusion"
+    min_total_objects: 1
+    max_total_objects: 5
+    min_towers: 1
+    max_towers: 5
+    max_tower_height: 4
+    grid_size: 4
+    cell_size: 2.0
+    vis_target: "high"
+  2:
+    name: "LowCount_HighOcclusion"
+    min_total_objects: 2
+    max_total_objects: 5
+    min_towers: 1
+    max_towers: 5
+    max_tower_height: 4
+    grid_size: 4
+    cell_size: 2.0
+    vis_target: "low"
+  3:
+    name: "HighCount_LowOcclusion"
+    min_total_objects: 6
+    max_total_objects: 10
+    min_towers: 4
+    max_towers: 8
+    max_tower_height: 3
+    grid_size: 4
+    cell_size: 2.0
+    vis_target: "high"
+  4:
+    name: "HighCount_HighOcclusion"
+    min_total_objects: 6
+    max_total_objects: 10
+    min_towers: 1
+    max_towers: 5
+    max_tower_height: 4
+    grid_size: 4
+    cell_size: 2.0
+    vis_target: "low"

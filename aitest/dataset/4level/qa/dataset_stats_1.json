@@ -1,0 +1,21 @@
+{
+    "total_scenes": 500,
+    "total_questions": 3031,
+    "level_distribution": {
+        "LowCount_LowOcclusion": {
+            "scene_count": 500,
+            "question_count": 3031
+        }
+    },
+    "type_distribution": {
+        "all_view_count": 500,
+        "top_tower_count": 500,
+        "front_view_count": 500,
+        "side_view_count": 500,
+        "tower_height_list": 500,
+        "spatial_relation_z": 204,
+        "tower_height_max": 117,
+        "spatial_relation_x": 105,
+        "spatial_relation_y": 105
+    }
+}

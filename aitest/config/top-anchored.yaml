@@ -1,0 +1,18 @@
+mode: local
+qa_json: dataset/4level/qa
+output_path: local_runs/eval_results_tower-anchor-mid-internvl3.5-8b-full-tower-height-list.json
+cache_dir: local_runs/cache/tower-anchor-mid-internvl3.5-8b-full-tower-height-list
+save_step: 1
+resume: true
+target_types:
+- tower_height_list
+local_config:
+  model_type: internvl_direct
+  model_path: weights/InternVL3_5-8B
+  img_dir: dataset/4level/images
+  anchor_max_tokens: 700
+  height_max_tokens: 1200
+  compact_anchor_output: false
+  compact_height_output: false
+  mid_height_output: true
+  attn_implementation: flash_attention_2
